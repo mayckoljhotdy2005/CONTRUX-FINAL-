@@ -1,0 +1,292 @@
+
+/* =========================================
+   ESTILOS GENERALES - CONSTRUMAX PERÚ
+   ========================================= */
+
+.construmax {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ENCABEZADO */
+.encabezado {
+  background: linear-gradient(120deg, #08233b, #0f4c75);
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.logo-icono {
+  background: #f5b700;
+  color: #08233b;
+  padding: 12px;
+  font-size: 25px;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: transform .3s;
+}
+
+.logo:hover .logo-icono {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.logo h1 {
+  font-size: clamp(23px, 3vw, 35px);
+}
+
+.logo span {
+  color: #f5b700;
+}
+
+.logo p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* MENÚ */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color .3s, transform .3s;
+}
+
+nav a:hover {
+  color: #f5b700;
+  transform: translateY(-3px);
+}
+
+.btn-login,
+.btn-principal {
+  display: inline-block;
+  background: #f5b700;
+  color: #08233b !important;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all .3s;
+}
+
+.btn-login:hover,
+.btn-principal:hover {
+  background: #ffd34d;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+/* PORTADA */
+.hero {
+  min-height: 480px;
+  padding: 80px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(120deg, #08233b, #176ca8);
+  background-size: 200% 200%;
+  animation: fondo 8s ease infinite;
+  color: white;
+}
+
+.hero-contenido {
+  max-width: 750px;
+  animation: aparecer 1s ease;
+}
+
+.etiqueta {
+  color: #f5b700;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h2 {
+  font-size: clamp(32px, 5vw, 55px);
+  margin: 20px 0;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* SECCIONES */
+.seccion {
+  padding: 70px 8%;
+  text-align: center;
+  min-height: 200px;
+  background: #f3f7fa;
+  animation: aparecer 1s ease;
+}
+
+.seccion h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  color: #0f4c75;
+}
+
+/* PIE DE PÁGINA */
+footer {
+  padding: 25px;
+  background: #08233b;
+  color: white;
+  text-align: center;
+}
+
+/* ANIMACIONES */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fondo {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .encabezado {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 60px 6%;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .seccion {
+    padding: 50px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+  }
+
+  .logo {
+    flex-direction: column;
+  }
+}
+
+/* PÁGINAS GENERALES */
+.pagina-seccion {
+  padding: 70px 8%;
+  text-align: center;
+  background: #f4f7fa;
+}
+
+.pagina-seccion h2 {
+  color: #123c5a;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.pagina-seccion p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* FORMULARIOS GENERALES */
+.formulario-contenedor {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.formulario-contenedor form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formulario-contenedor label {
+  color: #123c5a;
+  font-weight: bold;
+}
+
+.formulario-contenedor input,
+.formulario-contenedor textarea,
+.formulario-contenedor select {
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.formulario-contenedor textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.formulario-contenedor button {
+  background: #176b9c;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* CONTACTO GENERAL */
+.contacto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.contacto-grid > div {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}

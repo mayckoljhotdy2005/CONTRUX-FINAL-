@@ -1,0 +1,197 @@
+header.encabezado {
+  background: linear-gradient(120deg, #08233b, #0f4c75) !important;
+  color: #ffffff !important;
+  padding: 16px 6% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px;
+  position: relative !important;
+  border-bottom: 3px solid #f5b700 !important;
+  box-shadow: 0 6px 20px rgba(8, 35, 59, 0.18) !important;
+  animation: none !important;
+  z-index: 100;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+header.encabezado::after {
+  content: none !important;
+}
+
+header.encabezado .logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  flex-shrink: 0;
+}
+
+header.encabezado .logo-icono {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #f5b700 !important;
+  color: #08233b !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  border-radius: 12px !important;
+  animation: none !important;
+}
+
+header.encabezado .logo-icono::after,
+header.encabezado .logo-icono::before {
+  content: none !important;
+}
+
+header.encabezado .logo h1 {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+}
+
+header.encabezado .logo span {
+  color: #f5b700 !important;
+}
+
+header.encabezado .logo p {
+  font-size: 12px !important;
+  color: #d6e4f0 !important;
+  opacity: 1 !important;
+  margin: 3px 0 0 !important;
+  white-space: nowrap;
+}
+
+header.encabezado .menu {
+  display: flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  animation: none !important;
+}
+
+header.encabezado .menu ul {
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header.encabezado .menu li {
+  animation: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+
+header.encabezado .menu a {
+  position: relative;
+  display: inline-block;
+  color: #dce8f2 !important;
+  text-decoration: none !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  padding: 6px 2px !important;
+  white-space: nowrap !important;
+  transition: color 0.2s ease;
+  animation: none !important;
+}
+
+header.encabezado .menu a:not(.btn-login):hover,
+header.encabezado .menu a:not(.btn-login).active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  transform: none !important;
+}
+
+header.encabezado .menu a:not(.btn-login)::after {
+  content: none !important;
+}
+
+header.encabezado .menu a:not(.btn-login).active::after {
+  content: "" !important;
+  position: absolute;
+  left: 0 !important;
+  bottom: -4px !important;
+  width: 100% !important;
+  height: 3px !important;
+  background: #ffffff !important;
+  border-radius: 3px;
+}
+
+header.encabezado .menu .btn-login {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #f5b700 !important;
+  color: #08233b !important;
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  animation: none !important;
+}
+
+header.encabezado .menu .btn-login:hover {
+  background: #e0a100 !important;
+  transform: translateY(-2px) !important;
+}
+
+header.encabezado .menu-boton {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  header.encabezado .menu ul {
+    gap: 14px !important;
+  }
+  header.encabezado .menu a {
+    font-size: 13.5px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  header.encabezado .menu-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  header.encabezado .menu {
+    display: none !important;
+    width: 100%;
+  }
+
+  header.encabezado .menu.abierto {
+    display: block !important;
+  }
+
+  header.encabezado .menu ul {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding-top: 12px !important;
+  }
+}

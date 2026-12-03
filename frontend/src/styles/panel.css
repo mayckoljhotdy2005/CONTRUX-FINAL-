@@ -1,0 +1,756 @@
+/* =====================================================
+   PANEL DE ADMINISTRACIÓN - CONSTRUMAX PERÚ
+   ===================================================== */
+
+.panel-admin {
+  --azul-oscuro: #08233b;
+  --azul: #0f4c75;
+  --azul-claro: #1b6ca8;
+  --amarillo: #f5b700;
+  --amarillo-oscuro: #e0a100;
+  --fondo: #f3f7fa;
+  --blanco: #ffffff;
+  --texto: #0b2a44;
+  --gris: #62758a;
+  --borde: #dbe5ee;
+  --verde: #1e8e5a;
+  --rojo: #d64545;
+  --naranja: #e8820c;
+  --sombra: 0 12px 32px rgba(8, 35, 59, 0.12);
+
+  min-height: 100vh;
+  width: 100%;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-color: var(--fondo);
+  background-image: radial-gradient(rgba(15, 76, 117, 0.09) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+.panel-admin,
+.panel-admin * {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   ENCABEZADO DEL PANEL
+   ===================================================== */
+.panel-admin .encabezado-panel {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 5%;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul), var(--azul-oscuro));
+  border-bottom: 3px solid var(--amarillo);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+}
+
+.panel-admin .logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.panel-admin .logo-icono {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--azul-oscuro);
+  background: var(--amarillo);
+  border-radius: 12px;
+}
+
+.panel-admin .logo h1 {
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.panel-admin .logo h1 em {
+  font-style: normal;
+  color: var(--amarillo);
+}
+
+.panel-admin .logo p {
+  font-size: 0.75rem;
+  opacity: 0.88;
+  color: #d6e4f0;
+  margin: 2px 0 0;
+  white-space: nowrap;
+}
+
+.panel-admin .usuario-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.panel-admin .avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--azul-oscuro);
+  background: linear-gradient(135deg, var(--amarillo), #ffe27a);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.3);
+}
+
+.panel-admin .informacion-usuario {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  color: #fff;
+  text-align: left;
+  min-width: 110px;
+}
+
+.panel-admin .etiqueta-usuario {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #8fe0b5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.panel-admin .punto-vivo {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  background: #31d58a;
+  border-radius: 50%;
+}
+
+.panel-admin .nombre-usuario-panel {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.panel-admin .rol-usuario-panel {
+  font-size: 0.74rem;
+  color: var(--amarillo);
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.panel-admin #btn-cerrar-sesion {
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: 0.2s;
+}
+
+.panel-admin #btn-cerrar-sesion:hover {
+  background: var(--rojo);
+  border-color: var(--rojo);
+}
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+   ===================================================== */
+.panel-admin .contenedor-panel {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 32px 4% 80px;
+}
+
+.panel-admin .etiqueta-seccion {
+  display: inline-block;
+  padding: 5px 14px;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--azul-claro);
+  background: rgba(27, 108, 168, 0.1);
+  border: 1px solid rgba(27, 108, 168, 0.25);
+  border-radius: 50px;
+}
+
+/* =====================================================
+   TARJETA DE BIENVENIDA
+   ===================================================== */
+.panel-admin .bienvenida-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 42px 40px;
+  color: #fff;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 22px 44px rgba(8, 35, 59, 0.24);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 50px 50px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 50px 50px,
+    linear-gradient(135deg, var(--azul-oscuro), var(--azul) 60%, var(--azul-claro));
+}
+
+.panel-admin .forma {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.22;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.panel-admin .forma-1 {
+  width: 320px;
+  height: 320px;
+  top: -130px;
+  right: -80px;
+  background: var(--amarillo);
+}
+
+.panel-admin .forma-2 {
+  width: 240px;
+  height: 240px;
+  bottom: -110px;
+  left: -70px;
+  background: var(--azul-claro);
+}
+
+.panel-admin .bienvenida-texto {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.panel-admin .bienvenida-panel .etiqueta-seccion {
+  color: var(--amarillo);
+  background: rgba(245, 183, 0, 0.15);
+  border-color: rgba(245, 183, 0, 0.4);
+}
+
+.panel-admin .bienvenida-panel h2 {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.panel-admin .bienvenida-panel h2 em {
+  font-style: normal;
+  color: var(--amarillo);
+}
+
+.panel-admin .bienvenida-texto p {
+  color: #d6e4f0;
+  margin: 0;
+}
+
+.panel-admin .bienvenida-accion {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 300px;
+  padding: 24px 22px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.panel-admin .bienvenida-accion p {
+  font-size: 0.84rem;
+  color: #cfe0ee;
+  margin: 12px 0 0;
+}
+
+.panel-admin .adorno {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.panel-admin .adorno span {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+/* =====================================================
+   BOTONES Y MENSAJES
+   ===================================================== */
+.panel-admin .btn-principal,
+.panel-admin .btn-secundario,
+.panel-admin .btn-cancelar {
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.panel-admin .btn-principal {
+  border: none;
+  color: var(--azul-oscuro);
+  background: linear-gradient(135deg, var(--amarillo), var(--amarillo-oscuro));
+  box-shadow: 0 8px 20px rgba(245, 183, 0, 0.35);
+}
+
+.panel-admin .btn-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(245, 183, 0, 0.5);
+}
+
+.panel-admin .btn-secundario {
+  color: var(--azul);
+  background: #fff;
+  border: 2px solid var(--azul-claro);
+  padding: 9px 18px;
+}
+
+.panel-admin .btn-secundario:hover {
+  color: #fff;
+  background: var(--azul-claro);
+}
+
+.panel-admin .btn-cancelar {
+  color: var(--gris);
+  background: transparent;
+  border: 2px solid var(--borde);
+}
+
+.panel-admin .btn-cancelar:hover {
+  color: #fff;
+  background: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.panel-admin .mensaje {
+  margin: 22px 0;
+  padding: 14px 20px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--texto);
+  background: #e8f1fa;
+  border-left: 5px solid var(--azul-claro);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+}
+
+/* =====================================================
+   ESTADÍSTICAS (4 TARJETAS ALINEADAS)
+   ===================================================== */
+.panel-admin .seccion-estadisticas,
+.panel-admin .filtros-panel,
+.panel-admin .tabla-panel {
+  margin-top: 38px;
+  display: block;
+  width: 100%;
+}
+
+.panel-admin .encabezado-seccion,
+.panel-admin .filtros-introduccion {
+  margin-bottom: 18px;
+  display: block;
+  width: 100%;
+}
+
+.panel-admin .encabezado-seccion h2,
+.panel-admin .filtros-introduccion h2,
+.panel-admin .titulo-tabla h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--texto);
+  margin: 0;
+  font-weight: 800;
+}
+
+.panel-admin .estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.panel-admin .tarjeta-estadistica {
+  --color: var(--azul-claro);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding: 24px 22px;
+  background: var(--blanco);
+  border-radius: 20px;
+  border-bottom: 4px solid var(--color);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.panel-admin .tarjeta-estadistica:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px rgba(8, 35, 59, 0.16);
+}
+
+.panel-admin .t-total { --color: var(--azul); }
+.panel-admin .t-registradas { --color: var(--azul-claro); }
+.panel-admin .t-proceso { --color: var(--naranja); }
+.panel-admin .t-finalizadas { --color: var(--verde); }
+
+.panel-admin .estadistica-icono {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  background: #eef4fa;
+  border-radius: 14px;
+}
+
+.panel-admin .estadistica-etiqueta {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--color);
+}
+
+.panel-admin .tarjeta-estadistica h3 {
+  font-size: 2.6rem;
+  line-height: 1.1;
+  color: var(--texto);
+  margin: 4px 0;
+  font-weight: 800;
+}
+
+.panel-admin .tarjeta-estadistica p {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--texto);
+  margin: 0;
+}
+
+/* =====================================================
+   FILTROS
+   ===================================================== */
+.panel-admin .filtros-panel {
+  position: relative;
+  padding: 28px 32px;
+  background: var(--blanco);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+
+.panel-admin .campos-filtros {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.panel-admin .campo-filtro label,
+.panel-admin .campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gris);
+}
+
+.panel-admin .caja {
+  position: relative;
+}
+
+.panel-admin .caja .icono {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.panel-admin input,
+.panel-admin select,
+.panel-admin textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--texto);
+  background: #f5f8fb;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.panel-admin .caja input,
+.panel-admin .caja select {
+  padding-left: 42px;
+}
+
+.panel-admin input:focus,
+.panel-admin select:focus,
+.panel-admin textarea:focus {
+  background: #fff;
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 4px rgba(27, 108, 168, 0.12);
+}
+
+/* =====================================================
+   TABLA DE COTIZACIONES
+   ===================================================== */
+.panel-admin .tabla-panel {
+  padding: 28px 28px 24px;
+  background: var(--blanco);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+}
+
+.panel-admin .titulo-tabla {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel-admin .tabla-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+}
+
+.panel-admin table {
+  width: 100%;
+  min-width: 1020px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.panel-admin thead th {
+  padding: 14px;
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+}
+
+.panel-admin tbody tr {
+  border-bottom: 1px solid var(--borde);
+  transition: 0.15s;
+}
+
+.panel-admin tbody tr:nth-child(even) {
+  background: #f8fbfd;
+}
+
+.panel-admin tbody tr:hover {
+  background: #fff7dc;
+}
+
+.panel-admin tbody td {
+  padding: 13px 14px;
+  vertical-align: middle;
+}
+
+.panel-admin tbody td:nth-child(2) {
+  font-weight: 700;
+  color: var(--azul);
+  white-space: nowrap;
+}
+
+.panel-admin td.cargando {
+  padding: 40px 14px;
+  text-align: center;
+  color: var(--gris);
+  font-weight: 600;
+}
+
+.panel-admin .badge-estado {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  border-radius: 50px;
+  color: var(--azul);
+  background: #e3effa;
+  white-space: nowrap;
+}
+
+.panel-admin .badge-estado.proceso {
+  color: #9a5200;
+  background: #fff0d9;
+}
+
+.panel-admin .badge-estado.finalizado {
+  color: #0d5c38;
+  background: #e1f5ea;
+}
+
+.panel-admin .badge-estado.cancelado {
+  color: #8c1f1f;
+  background: #fdeaea;
+}
+
+.panel-admin .celda-acciones {
+  white-space: nowrap;
+}
+
+.panel-admin td button {
+  padding: 6px 10px;
+  margin-right: 6px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.panel-admin td button:hover {
+  background: #eef4fa;
+}
+
+/* =====================================================
+   MODAL FLOTANTE
+   ===================================================== */
+.panel-admin .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(8, 35, 59, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.panel-admin .modal-contenido {
+  width: min(820px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: var(--blanco);
+  border-radius: 24px;
+  border-top: 5px solid var(--amarillo);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.panel-admin .modal-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.panel-admin .btn-cerrar {
+  width: 38px;
+  height: 38px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gris);
+  background: #eef3f7;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.panel-admin .btn-cerrar:hover {
+  color: #fff;
+  background: var(--rojo);
+}
+
+.panel-admin .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.panel-admin .campo {
+  margin-bottom: 14px;
+}
+
+.panel-admin .campo-completo {
+  grid-column: 1 / -1;
+}
+
+.panel-admin .acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+@media (max-width: 1100px) {
+  .panel-admin .estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel-admin .bienvenida-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .panel-admin .bienvenida-accion {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .panel-admin .encabezado-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .panel-admin .usuario-panel {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .panel-admin .estadisticas,
+  .panel-admin .campos-filtros,
+  .panel-admin .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
